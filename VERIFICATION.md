@@ -81,3 +81,9 @@ Numerical checks cover all seven regular integrands, four singular cutoffs, valu
 ## Lesson 6 — Statistical independence
 
 SciPy reproduced the expected counts, uncorrected Pearson statistics, degrees of freedom and upper-tail p-values for all three teaching examples. A separate 90-point sweep compared the JavaScript chi-square survival function with SciPy across degrees of freedom from 1 to 361. Tests also checked both conditional normalizations, quoted CSV and invalid input, and zero degrees of freedom. Chrome preview verified navigation, conditional direction switching, all three decisions, CSV validation, the one-category case and resetting the example.
+
+## Lesson 7 — Convergence and Bayesian inference — 26 November 2026
+
+119 numerical checks passed: Bayesian base-rate references and undefined evidence; Beta means, variances and prior weights; independently integrated Beta densities and first moments, including endpoint-concentrated shapes; likelihood maxima and boundaries; simulation reproducibility and checkpoint prefixes; theoretical and empirical independent-score MSE; perfectly dependent scores; and invalid inputs. The quadrature checks use 20,000-subinterval composite Simpson integration rather than repeating the analytic normalization.
+
+24 new DOM checks passed across the hub and both pages: default simulation, four finite SVG charts, checkpoint selection, dependent model, stale results, empty inputs, typewriter intervals, base-rate updating, zero evidence, invalid rates, sequential success/failure, reset, zero trials and the maximum sample size. All 356 local HTML links, resources and fragments resolve. Chrome preview verified both card routes, model switching and path plots, zero-evidence handling, Bayesian sequential updates and the final desktop layout. Finite Monte Carlo output illustrates the convergence statements and is explicitly not presented as a proof of an infinite-sequence claim.

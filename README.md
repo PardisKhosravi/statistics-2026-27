@@ -104,3 +104,15 @@ Run the numerical suite with `npm run test:lesson5`.
 Entry: https://pardiskhosravi.github.io/statistics-2026-27/lesson6/
 
 Paste two categorical CSV columns (one paired observation per row) or select one of three fictional login datasets. The lab builds joint counts, marginal counts and proportions, both conditional distributions, expected counts, and the per-cell contributions to Pearson's chi-square statistic. It calculates an approximate upper-tail p-value and distinguishes statistical evidence from causality. Sparse tables are flagged and one-category tables receive no test decision. Processing runs locally in the browser with no runtime dependency.
+
+## Lesson 7 — Convergence and Bayesian inference
+
+- Overview: https://pardiskhosravi.github.io/statistics-2026-27/lesson7/
+- Convergence: https://pardiskhosravi.github.io/statistics-2026-27/convergence/
+- Bayesian inference: https://pardiskhosravi.github.io/statistics-2026-27/bayesian-inference/
+
+The first page contrasts probability, almost sure, L² and distributional convergence. It connects their implications and counterexamples with LLN, CLT, covariance, square-root normalization and statistical standard errors. A reproducible Rademacher experiment compares independent increments with perfectly dependent increments, showing empirical MSE, outside-band frequencies, sample paths and scaled-score CDFs. Defaults: n=2048, m=1000, epsilon=0.1, seed=20261126. The existing xoshiro128** generator is reused; five display paths are reduced to at most approximately 180 points while all scores enter the computations. Across n, checkpoints reuse prefixes; changing inputs hides old results.
+
+The second page demonstrates Bayesian base-rate updating and Beta–binomial parameter learning, prior sensitivity, relative likelihood, posterior predictive probability and sequential updates. The relative likelihood is scaled to its maximum, separately from the prior/posterior density graph. Proper prior parameters are restricted to integers 1–50 and binomial sample sizes to 0–1000 for this lab. Zero-probability evidence has an undefined conditional posterior. Densities use log-gamma arithmetic. No runtime dependencies were added, and all calculations run in the browser.
+
+Checks: npm run test:lesson7 and npm run test:lesson7-ui.
