@@ -126,3 +126,15 @@ The lab accepts two numeric CSV columns and computes both intercept/slope pairs,
 Five examples cover positive, negative, nonlinear zero-correlation, perfect and constant-predictor datasets. Input changes hide stale results. Up to 2,000 observations are used and drawn, with the first 100 displayed in the residual table. Zero or magnitudes from 1e-12 to 1e12 are accepted; computations use origin-centered compensated sums, and offset axes retain plot detail for large values. Constant predictors have nonunique regression coefficients, and zero variance makes correlation undefined. The page derives least-squares normal equations, explains signed slope products and includes a finite-second-moment proof that independence implies zero covariance, with a discrete nonlinear counterexample to the converse.
 
 No runtime dependency was added. Run npm run test:lesson8; after installing the existing jsdom development dependency, npm run test:lesson8-ui.
+
+## Lesson 9 — Poisson processes and quadratic regression
+
+- Overview: https://pardiskhosravi.github.io/statistics-2026-27/lesson9/
+- Exercise 1: https://pardiskhosravi.github.io/statistics-2026-27/poisson-process/
+- Exercise 2: https://pardiskhosravi.github.io/statistics-2026-27/quadratic-regression/
+
+The Poisson lab generates the first K events in each of m replicate runs using exponential inverse transforms. Defaults: rate=2, m=5000, K=10, seed=20261204. Controls allow rate 0.1–20, m=100–20000, K=1–30 and uint32 seeds. Per-run xoshiro128** streams use StochasticLab.rng(seed XOR 0x70a55009, 'rademacher', runIndex). A half uint32 grid step is added to each uniform to keep it inside (0,1). Selecting j compares one W_j and one T_j per run, not pooled arrival indices. Histogram probabilities are compared with CDF-integrated bin probabilities; all sample values are included, and theoretical omitted tail mass is reported. The page shows five counting paths stopped at their Kth event, moments, CDF discrepancies and a CSV of the selected marginal samples. It derives independent exponential gaps and Gamma(shape j, rate lambda) arrival times.
+
+The regression lab compares intercept-containing OLS line and quadratic fits. It reuses Lesson 8's numeric CSV validation and uses a centered/scaled, twice-reorthogonalized QR factorization for the quadratic. It reports raw and scaled equations, both SSE/R²/adjusted R² values, r(X,Y)², correlations with fitted values, and the orthogonal curvature gain. Six examples include exact curvature, no curvature improvement, a mean-only fit and a constant response. Rank-deficient or nearly rank-deficient designs are rejected; constant responses have undefined centered R², and constant fitted vectors have undefined Pearson correlations. Graphs include every observation and optional quadratic residuals. The page derives the normal equations, the fitted-value correlation identity and the precise condition for R²_quad = r(X,Y)².
+
+No runtime dependency was added. Checks: npm run test:lesson9 and, with the existing jsdom development dependency installed, npm run test:lesson9-ui.

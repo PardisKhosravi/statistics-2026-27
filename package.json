@@ -16,7 +16,9 @@
     "test:lesson7": "node tests/lesson7-checks.cjs",
     "test:lesson7-ui": "node tests/lesson7-ui.cjs",
     "test:lesson8": "node tests/lesson8-checks.cjs",
-    "test:lesson8-ui": "node tests/lesson8-ui.cjs"
+    "test:lesson8-ui": "node tests/lesson8-ui.cjs",
+    "test:lesson9": "node tests/lesson9-checks.cjs",
+    "test:lesson9-ui": "node tests/lesson9-ui.cjs"
   },
   "devDependencies": {
     "jsdom": "26.1.0"
