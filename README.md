@@ -116,3 +116,13 @@ The first page contrasts probability, almost sure, L² and distributional conver
 The second page demonstrates Bayesian base-rate updating and Beta–binomial parameter learning, prior sensitivity, relative likelihood, posterior predictive probability and sequential updates. The relative likelihood is scaled to its maximum, separately from the prior/posterior density graph. Proper prior parameters are restricted to integers 1–50 and binomial sample sizes to 0–1000 for this lab. Zero-probability evidence has an undefined conditional posterior. Densities use log-gamma arithmetic. No runtime dependencies were added, and all calculations run in the browser.
 
 Checks: npm run test:lesson7 and npm run test:lesson7-ui.
+
+## Lesson 8 — Correlation and both regression lines
+
+Entry: https://pardiskhosravi.github.io/statistics-2026-27/lesson8/
+
+The lab accepts two numeric CSV columns and computes both intercept/slope pairs, Pearson r, their slope product, signed geometric mean, centered sums, sample covariance/variances and both directional residuals. The SVG uses a common X-horizontal/Y-vertical coordinate system: forward residuals are vertical, reverse residuals horizontal. The reverse fit is plotted parametrically without dividing by its slope, so the zero-correlation and constant-X cases retain their valid vertical lines.
+
+Five examples cover positive, negative, nonlinear zero-correlation, perfect and constant-predictor datasets. Input changes hide stale results. Up to 2,000 observations are used and drawn, with the first 100 displayed in the residual table. Zero or magnitudes from 1e-12 to 1e12 are accepted; computations use origin-centered compensated sums, and offset axes retain plot detail for large values. Constant predictors have nonunique regression coefficients, and zero variance makes correlation undefined. The page derives least-squares normal equations, explains signed slope products and includes a finite-second-moment proof that independence implies zero covariance, with a discrete nonlinear counterexample to the converse.
+
+No runtime dependency was added. Run npm run test:lesson8; after installing the existing jsdom development dependency, npm run test:lesson8-ui.
