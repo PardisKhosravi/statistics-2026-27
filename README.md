@@ -138,3 +138,19 @@ The Poisson lab generates the first K events in each of m replicate runs using e
 The regression lab compares intercept-containing OLS line and quadratic fits. It reuses Lesson 8's numeric CSV validation and uses a centered/scaled, twice-reorthogonalized QR factorization for the quadratic. It reports raw and scaled equations, both SSE/R²/adjusted R² values, r(X,Y)², correlations with fitted values, and the orthogonal curvature gain. Six examples include exact curvature, no curvature improvement, a mean-only fit and a constant response. Rank-deficient or nearly rank-deficient designs are rejected; constant responses have undefined centered R², and constant fitted vectors have undefined Pearson correlations. Graphs include every observation and optional quadratic residuals. The page derives the normal equations, the fitted-value correlation identity and the precise condition for R²_quad = r(X,Y)².
 
 No runtime dependency was added. Checks: npm run test:lesson9 and, with the existing jsdom development dependency installed, npm run test:lesson9-ui.
+
+
+## Lesson 10 — Diffusions, rare-event limits and probability bounds
+
+- Overview: https://pardiskhosravi.github.io/statistics-2026-27/lesson10/
+- Exercise 1: https://pardiskhosravi.github.io/statistics-2026-27/diffusion-processes/
+- Exercise 2: https://pardiskhosravi.github.io/statistics-2026-27/poisson-limit/
+- Exercise 3: https://pardiskhosravi.github.io/statistics-2026-27/probability-inequalities/
+
+The diffusion lab pairs GBM and OU paths using exact grid transitions driven by the same Brownian motion. The OU stochastic integral is coupled to the Brownian increment with its correct covariance and an independent Gaussian bridge component; a small-argument series avoids cancellation in the bridge variance. It plots five individual trajectories and ensemble means, compares empirical and theoretical moments, explains the exact solutions and stationary behavior, and exports every time-grid moment to CSV. Defaults: initial value 1, duration 5, 256 steps, 1000 replicate pairs, seed 20261214, GBM drift 0.1 and relative volatility 0.4, OU target 0.5, speed 1 and absolute volatility 0.3. Per-replicate xoshiro128** streams use StochasticLab.rng(seed XOR 0x10d1ff05, 'rademacher', runIndex). Box–Muller uses uniforms shifted by half a uint32 grid step to avoid endpoints. Exactness concerns the model's grid transition, subject to finite pseudorandom resolution and floating-point arithmetic; plotted segments do not reconstruct a continuous path.
+
+The rare-event lab compares two finite multinomial rare-category counts with independent Poisson limits, using probabilities lambda_i/n and a remaining category so probabilities sum to one. Exact probability heatmaps share a color scale; a marginal chart and a convergence table show the binomial approximation, finite covariance, omitted tail mass and lower/upper bounds on full joint total-variation distance. Proofs cover joint mass convergence and generating functions, including why the remainder count has no finite Poisson limit.
+
+The inequalities lab takes a known discrete probability law, or an exponential/standard-normal model, and compares exact tails with Markov and Chebyshev bounds. It includes sharp equality examples, signed-support handling, raw and capped bounds, general indicator proofs, continuous integral proofs and the finite-variance weak LLN. Input is a population probability model, not an observed sample, so plugging estimated moments into a guaranteed bound is not suggested. Input edits hide stale results on every new page. No runtime dependency was added.
+
+Checks: npm run test:lesson10 and, with the existing jsdom development dependency, npm run test:lesson10-ui.
